@@ -1,0 +1,28 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "vctrs",
+  "description": "SEO Machine — an SEO content creation, optimization, and publishing workspace for Claude Code.",
+  "owner": {
+    "name": "Zach Hendrix",
+    "email": "zach@vctrs.io"
+  },
+  "plugins": [
+    {
+      "name": "seo-machine",
+      "description": "Research, write, optimize, and publish SEO-optimized content and landing pages with GA4, Google Search Console, and DataForSEO data, plus 25+ marketing and CRO skills.",
+      "author": {
+        "name": "Zach Hendrix",
+        "email": "zach@vctrs.io"
+      },
+      "category": "marketing",
+      "source": ".",
+      "homepage": "https://github.com/TheCraigHewitt/seomachine",
+      "keywords": [
+        "seo",
+        "content",
+        "marketing",
+        "cro"
+      ]
+    }
+  ]
+}

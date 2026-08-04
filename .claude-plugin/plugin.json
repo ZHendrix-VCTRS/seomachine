@@ -1,0 +1,24 @@
+{
+  "name": "seo-machine",
+  "version": "1.0.0",
+  "description": "SEO content pipeline for Claude Code: research, write, optimize, and publish SEO-optimized blog posts and landing pages, backed by GA4, Google Search Console, and DataForSEO data plus a full suite of marketing skills.",
+  "author": {
+    "name": "Zach Hendrix",
+    "email": "zach@vctrs.io"
+  },
+  "homepage": "https://github.com/TheCraigHewitt/seomachine",
+  "repository": "https://github.com/TheCraigHewitt/seomachine",
+  "license": "MIT",
+  "keywords": [
+    "seo",
+    "content",
+    "marketing",
+    "copywriting",
+    "wordpress",
+    "dataforseo",
+    "cro"
+  ],
+  "commands": "./.claude/commands",
+  "agents": "./.claude/agents",
+  "skills": "./.claude/skills"
+}
