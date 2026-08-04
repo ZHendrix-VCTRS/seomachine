@@ -39,22 +39,22 @@ Extract from user input:
 Check if today's reports already exist before running each script. Skip any script whose report for today is already in `research/`.
 
 ```bash
-python3 research_quick_wins.py
+python3 "${CLAUDE_PLUGIN_ROOT:-.}/research_quick_wins.py"
 ```
 Generates `research/quick-wins-YYYY-MM-DD.md`
 
 ```bash
-python3 research_topic_clusters.py
+python3 "${CLAUDE_PLUGIN_ROOT:-.}/research_topic_clusters.py"
 ```
 Generates `research/topic-clusters-YYYY-MM-DD.md`
 
 ```bash
-python3 research_performance_matrix.py
+python3 "${CLAUDE_PLUGIN_ROOT:-.}/research_performance_matrix.py"
 ```
 Generates `research/performance-matrix-YYYY-MM-DD.md`
 
 ```bash
-python3 research_trending.py
+python3 "${CLAUDE_PLUGIN_ROOT:-.}/research_trending.py"
 ```
 Generates `research/trending-topics-YYYY-MM-DD.md`
 

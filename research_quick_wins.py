@@ -12,7 +12,7 @@ from datetime import datetime
 from dotenv import load_dotenv
 
 # Load environment variables
-load_dotenv()
+load_dotenv(os.path.join(os.path.dirname(__file__), "data_sources", "config", ".env"))
 
 # Add data_sources to path
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "data_sources"))
@@ -347,6 +347,7 @@ def write_markdown_report(opportunities):
     date_str = datetime.now().strftime("%Y-%m-%d")
     filename = f"research/quick-wins-{date_str}.md"
 
+    os.makedirs(os.path.dirname(filename) or ".", exist_ok=True)
     with open(filename, "w") as f:
         f.write(f"# Quick Win Opportunities\n\n")
         f.write(f"**Generated:** {datetime.now().strftime('%Y-%m-%d %H:%M')}\n\n")

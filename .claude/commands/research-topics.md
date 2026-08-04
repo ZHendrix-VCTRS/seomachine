@@ -24,7 +24,7 @@ For each topic:
 
 Execute topic cluster analysis:
 ```bash
-python3 research_topic_clusters.py
+python3 "${CLAUDE_PLUGIN_ROOT:-.}/research_topic_clusters.py"
 ```
 
 This will:

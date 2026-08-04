@@ -34,6 +34,10 @@ class GoogleAnalytics:
         """
         self.property_id = property_id or os.getenv("GA4_PROPERTY_ID")
         credentials_path = credentials_path or os.getenv("GA4_CREDENTIALS_PATH")
+        if credentials_path and not os.path.isabs(credentials_path):
+            credentials_path = os.path.join(
+                os.path.dirname(__file__), "..", "..", credentials_path
+            )
 
         if not self.property_id:
             raise ValueError("GA4_PROPERTY_ID must be provided or set in environment")
@@ -386,7 +390,7 @@ class GoogleAnalytics:
 if __name__ == "__main__":
     from dotenv import load_dotenv
 
-    load_dotenv("data_sources/config/.env")
+    load_dotenv(os.path.join(os.path.dirname(__file__), "..", "config", ".env"))
 
     ga = GoogleAnalytics()
 

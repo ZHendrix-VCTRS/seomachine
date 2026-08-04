@@ -23,6 +23,10 @@ class GoogleSearchConsole:
         """
         self.site_url = site_url or os.getenv('GSC_SITE_URL')
         credentials_path = credentials_path or os.getenv('GSC_CREDENTIALS_PATH')
+        if credentials_path and not os.path.isabs(credentials_path):
+            credentials_path = os.path.join(
+                os.path.dirname(__file__), '..', '..', credentials_path
+            )
 
         if not self.site_url:
             raise ValueError("GSC_SITE_URL must be provided or set in environment")
@@ -527,7 +531,7 @@ class GoogleSearchConsole:
 # Example usage
 if __name__ == "__main__":
     from dotenv import load_dotenv
-    load_dotenv('data_sources/config/.env')
+    load_dotenv(os.path.join(os.path.dirname(__file__), "..", "config", ".env"))
 
     gsc = GoogleSearchConsole()
 

@@ -20,7 +20,7 @@ Analyzes search trends to find keywords experiencing rapid growth:
 
 Execute trending analysis:
 ```bash
-python3 research_trending.py
+python3 "${CLAUDE_PLUGIN_ROOT:-.}/research_trending.py"
 ```
 
 This will:

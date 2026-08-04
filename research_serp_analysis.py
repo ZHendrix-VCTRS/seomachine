@@ -17,7 +17,7 @@ from collections import Counter
 from dotenv import load_dotenv
 
 # Load environment variables
-load_dotenv()
+load_dotenv(os.path.join(os.path.dirname(__file__), "data_sources", "config", ".env"))
 
 # Add data_sources to path
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'data_sources'))
@@ -433,6 +433,7 @@ def write_markdown_report(keyword: str, analysis: Dict[str, Any]):
     safe_keyword = sanitize_filename(keyword)
     filename = f"research/serp-analysis-{safe_keyword}.md"
 
+    os.makedirs(os.path.dirname(filename) or ".", exist_ok=True)
     with open(filename, 'w') as f:
         f.write(f"# SERP Analysis: {keyword}\n\n")
         f.write(f"**Generated:** {datetime.now().strftime('%Y-%m-%d %H:%M')}\n\n")

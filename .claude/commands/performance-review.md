@@ -91,9 +91,9 @@ pip install -r data_sources/requirements.txt
 
 ### 3. Test Data Connections
 ```bash
-python data_sources/modules/google_analytics.py
-python data_sources/modules/google_search_console.py
-python data_sources/modules/dataforseo.py
+python "${CLAUDE_PLUGIN_ROOT:-.}/data_sources/modules/google_analytics.py"
+python "${CLAUDE_PLUGIN_ROOT:-.}/data_sources/modules/google_search_console.py"
+python "${CLAUDE_PLUGIN_ROOT:-.}/data_sources/modules/dataforseo.py"
 ```
 
 ## Output

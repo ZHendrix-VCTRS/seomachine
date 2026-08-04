@@ -21,7 +21,7 @@ For each gap:
 
 Execute the competitor gap analysis:
 ```bash
-python3 research_competitor_gaps.py
+python3 "${CLAUDE_PLUGIN_ROOT:-.}/research_competitor_gaps.py"
 ```
 
 This will:

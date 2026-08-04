@@ -27,7 +27,7 @@ class DataAggregator:
 
     def __init__(self):
         """Initialize all data source clients"""
-        load_dotenv('data_sources/config/.env')
+        load_dotenv(os.path.join(os.path.dirname(__file__), "..", "config", ".env"))
 
         try:
             self.ga = GoogleAnalytics()

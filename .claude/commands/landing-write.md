@@ -322,7 +322,7 @@ This removes AI watermarks and characteristic patterns.
 After scrubbing, score the landing page using:
 
 ```bash
-python data_sources/modules/landing_page_scorer.py landing-pages/[filename].md --type [seo|ppc] --goal [trial|demo|lead]
+python "${CLAUDE_PLUGIN_ROOT:-.}/data_sources/modules/landing_page_scorer.py" landing-pages/[filename].md --type [seo|ppc] --goal [trial|demo|lead]
 ```
 
 Or run via the landing-page-optimizer agent.

@@ -495,7 +495,7 @@ class DataForSEO:
 if __name__ == "__main__":
     from dotenv import load_dotenv
 
-    load_dotenv("data_sources/config/.env")
+    load_dotenv(os.path.join(os.path.dirname(__file__), "..", "config", ".env"))
 
     dfs = DataForSEO()
 

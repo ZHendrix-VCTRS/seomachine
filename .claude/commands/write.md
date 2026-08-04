@@ -321,7 +321,7 @@ After saving the initial draft, automatically run the content quality scorer:
 ### Step 1: Score Content
 Run the content scorer to evaluate the draft:
 ```bash
-python data_sources/modules/content_scorer.py drafts/[article-file].md
+python "${CLAUDE_PLUGIN_ROOT:-.}/data_sources/modules/content_scorer.py" drafts/[article-file].md
 ```
 
 ### Step 2: Evaluate Score

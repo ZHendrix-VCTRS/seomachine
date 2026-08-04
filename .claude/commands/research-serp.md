@@ -22,7 +22,7 @@ Generates comprehensive content brief for creating or updating content.
 
 Execute SERP analysis for a keyword:
 ```bash
-python3 research_serp_analysis.py "your target keyword"
+python3 "${CLAUDE_PLUGIN_ROOT:-.}/research_serp_analysis.py" "your target keyword"
 ```
 
 This will:

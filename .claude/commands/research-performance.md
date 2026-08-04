@@ -24,7 +24,7 @@ For each piece:
 
 Execute the performance matrix analysis:
 ```bash
-python3 research_performance_matrix.py
+python3 "${CLAUDE_PLUGIN_ROOT:-.}/research_performance_matrix.py"
 ```
 
 This will:

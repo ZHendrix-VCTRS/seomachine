@@ -14,7 +14,7 @@ from typing import List, Dict, Any, Set
 from dotenv import load_dotenv
 
 # Load environment variables
-load_dotenv()
+load_dotenv(os.path.join(os.path.dirname(__file__), "data_sources", "config", ".env"))
 
 # Add data_sources to path
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'data_sources'))
@@ -368,6 +368,7 @@ def write_markdown_report(gaps: List[Dict[str, Any]], total_found: int):
     date_str = datetime.now().strftime('%Y-%m-%d')
     filename = f"research/competitor-gaps-{date_str}.md"
 
+    os.makedirs(os.path.dirname(filename) or ".", exist_ok=True)
     with open(filename, 'w') as f:
         f.write(f"# Competitor Content Gap Analysis\n\n")
         f.write(f"**Generated:** {datetime.now().strftime('%Y-%m-%d %H:%M')}\n\n")
