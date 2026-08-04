@@ -38,25 +38,29 @@ Build the complete keyword landscape for this topic.
 
 1. **DataForSEO Keyword Ideas**
    ```bash
-   python3 -c "
+   cd "${CLAUDE_PLUGIN_ROOT:-.}" && python3 -c "
    import sys; sys.path.insert(0, 'data_sources/modules')
-   from dataforseo import DataForSEOClient
-   client = DataForSEOClient()
+   from dotenv import load_dotenv
+   load_dotenv('data_sources/config/.env')
+   from dataforseo import DataForSEO
+   client = DataForSEO()
    results = client.get_keyword_ideas('$ARGUMENTS')
-   for kw in sorted(results, key=lambda x: x.get('search_volume', 0), reverse=True)[:30]:
-       print(f\"{kw.get('keyword', 'N/A')} | Vol: {kw.get('search_volume', 'N/A')} | Diff: {kw.get('keyword_difficulty', 'N/A')} | CPC: {kw.get('cpc', 'N/A')}\")
+   for kw in sorted(results, key=lambda x: x.get('search_volume') or 0, reverse=True)[:30]:
+       print(f\"{kw.get('keyword', 'N/A')} | Vol: {kw.get('search_volume', 'N/A')} | Competition: {kw.get('competition', 'N/A')} | CPC: {kw.get('cpc', 'N/A')}\")
    "
    ```
 
 2. **DataForSEO Questions**
    ```bash
-   python3 -c "
+   cd "${CLAUDE_PLUGIN_ROOT:-.}" && python3 -c "
    import sys; sys.path.insert(0, 'data_sources/modules')
-   from dataforseo import DataForSEOClient
-   client = DataForSEOClient()
+   from dotenv import load_dotenv
+   load_dotenv('data_sources/config/.env')
+   from dataforseo import DataForSEO
+   client = DataForSEO()
    results = client.get_questions('$ARGUMENTS')
    for q in results[:15]:
-       print(f\"{q.get('keyword', 'N/A')} | Vol: {q.get('search_volume', 'N/A')}\")
+       print(f\"{q.get('question', 'N/A')} | Vol: {q.get('search_volume', 'N/A')}\")
    "
    ```
 
@@ -77,15 +81,18 @@ Analyze what's winning for the pillar keyword.
 
 1. **Get SERP Data**
    ```bash
-   python3 -c "
+   cd "${CLAUDE_PLUGIN_ROOT:-.}" && python3 -c "
    import sys; sys.path.insert(0, 'data_sources/modules')
-   from dataforseo import DataForSEOClient
-   client = DataForSEOClient()
+   from dotenv import load_dotenv
+   load_dotenv('data_sources/config/.env')
+   from dataforseo import DataForSEO
+   client = DataForSEO()
    results = client.get_serp_data('$ARGUMENTS')
-   for r in results[:10]:
+   for r in results.get('organic_results', [])[:10]:
        print(f\"Position {r.get('position', 'N/A')}: {r.get('title', 'N/A')}\")
        print(f\"  URL: {r.get('url', 'N/A')}\")
-       print(f\"  Description: {r.get('description', 'N/A')[:100]}\")
+       desc = r.get('description') or ''
+       print(f\"  Description: {desc[:100]}\")
        print()
    "
    ```
